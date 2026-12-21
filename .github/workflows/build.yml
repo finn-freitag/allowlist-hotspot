@@ -22,9 +22,13 @@ concurrency:
 
 jobs:
   test:
-    name: Test with simulated WiFi
+    name: Test with simulated WiFi (channel ${{ matrix.channel }})
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: [6, 36]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,13 +38,14 @@ jobs:
       - name: Install test tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -yq "linux-modules-extra-$(uname -r)" wpasupplicant iw busybox bind9-dnsutils ufw
-      - run: sudo test/e2e.sh
+          sudo apt-get install -yq wpasupplicant iw wireless-regdb busybox bind9-dnsutils ufw
+          modinfo mac80211_hwsim >/dev/null || sudo apt-get install -yq "linux-modules-extra-$(uname -r)"
+      - run: sudo CHANNEL=${{ matrix.channel }} test/e2e.sh
 
   publish:
     name: Publish image
     needs: test
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref_type == 'tag')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

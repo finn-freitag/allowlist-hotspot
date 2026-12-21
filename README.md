@@ -66,7 +66,7 @@ cannot be allowed or blocked.
 | `no WiFi interface found` | Check `iw dev` and `sudo dmesg` on the host. The firmware is in the package `linux-firmware`. |
 | `WiFi is blocked` | `sudo rfkill unblock wifi` |
 | The WiFi does not come up or keeps disappearing | If NetworkManager runs on the host, tell it to ignore the dongle, see below. |
-| The WiFi does not come up on 5 GHz | Check `COUNTRY` and use channel 36, 40, 44 or 48. Not every dongle can open a 5 GHz hotspot. |
+| The WiFi does not come up on 5 GHz | `sudo apt install wireless-regdb iw && sudo iw reg reload`, check `COUNTRY` and use channel 36, 40, 44 or 48. Not every dongle can open a 5 GHz hotspot. |
 | `is already in use, please change GATEWAY` | Choose another network in `hotspot.env`, e.g. `GATEWAY=192.168.77.1`. |
 | An Android phone has no internet at all | Turn off "Private DNS" in its network settings. |
 | An allowed service in your LAN does not work | Set `ALLOW_PRIVATE_IPS=true`. Services on the server itself stay blocked. |

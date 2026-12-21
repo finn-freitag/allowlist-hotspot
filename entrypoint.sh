@@ -289,7 +289,11 @@ main() {
   HOSTAPD_PID=$!
   local i
   for ((i = 0; i < 30; i++)); do
-    kill -0 "$HOSTAPD_PID" 2>/dev/null || die "hostapd could not start the WiFi, see the messages above"
+    if ! kill -0 "$HOSTAPD_PID" 2>/dev/null; then
+      ((CHANNEL <= 14)) ||
+        log "5 GHz needs the country rules, run this on the host: sudo apt install wireless-regdb iw && sudo iw reg reload"
+      die "hostapd could not start the WiFi, see the messages above"
+    fi
     iw dev "$INTERFACE" info 2>/dev/null | grep 'type AP' >/dev/null &&
       [[ $(cat "/sys/class/net/$INTERFACE/operstate") == up ]] && break
     sleep 1
