@@ -1,0 +1,12 @@
+services:
+  hotspot:
+    image: ghcr.io/finn-freitag/allowlist-hotspot:latest
+    container_name: allowlist-hotspot
+    network_mode: host      # the container has to see the WiFi dongle
+    cap_add:
+      - NET_ADMIN           # manage WiFi, IP addresses and firewall
+      - NET_RAW
+    volumes:
+      - ./domains.txt:/config/domains.txt:ro
+      - ./hotspot.env:/config/hotspot.env:ro
+    restart: unless-stopped

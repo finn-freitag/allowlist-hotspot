@@ -1,0 +1,12 @@
+# Allowed domains, one per line. Subdomains are included automatically.
+# Everything that is not listed here is blocked.
+# Apply changes with: docker compose restart
+
+wikipedia.org
+wikimedia.org
+
+# Connectivity checks of Android, Apple and Windows. Without these, devices report
+# "no internet" and may switch back to mobile data.
+connectivitycheck.gstatic.com
+captive.apple.com
+msftconnecttest.com
